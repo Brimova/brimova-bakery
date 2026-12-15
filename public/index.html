@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f7f0e7">
+  <meta name="description" content="Freshly baked cakes, pastries, bread and sweet treats from BRIMOVA Bakery. Order for pickup or delivery.">
+  <title>BRIMOVA Bakery | Freshly Baked, Beautifully Made</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="announcement">A little sweetness makes every day better <span>✦</span> Order for pickup or delivery</div>
+  <header class="site-header">
+    <a class="brand" href="#"><span class="brand-mark">B</span><span>BRIMOVA<small>BAKERY</small></span></a>
+    <nav><a href="#menu">Our menu</a><a href="#story">Our story</a><a href="#contact">Contact</a></nav>
+    <button class="cart-trigger" id="openCart" aria-label="Open shopping cart">Bag <span id="cartCount">0</span></button>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">MADE FRESH, MADE WITH LOVE</p>
+        <h1>Little moments.<br><em>Beautifully baked.</em></h1>
+        <p class="hero-text">From celebration cakes to everyday treats, find something delicious to make your day a little sweeter.</p>
+        <a class="button dark" href="#menu">Explore the menu <span>↗</span></a>
+        <div class="hero-note"><span class="note-stars">★★★★★</span><span>Thoughtfully made. Joyfully shared.</span></div>
+      </div>
+      <div class="hero-art">
+        <div class="hero-orbit"></div>
+        <div class="hero-cake"><div class="cake-top"><span>✿</span></div><div class="cake-layer"></div><div class="cake-base"></div><div class="cake-plate"></div></div>
+        <div class="floating-tag">BAKED<br>WITH LOVE</div>
+        <span class="spark spark-one">✳</span><span class="spark spark-two">✦</span>
+      </div>
+    </section>
+    <section class="trust-strip"><div>✳ Freshly prepared</div><div>✳ Made for sharing</div><div>✳ Pickup & delivery</div><div>✳ Easy online payment</div></section>
+    <section class="menu-section section-wrap" id="menu">
+      <div class="section-heading"><div><p class="eyebrow">THE GOOD STUFF</p><h2>Find your <em>favourite.</em></h2></div><p>Fresh bakes for big celebrations<br>and little everyday wins.</p></div>
+      <div class="filters" id="filters"><button class="filter active" data-category="All">All treats</button><button class="filter" data-category="Cakes">Cakes</button><button class="filter" data-category="Pastries">Pastries</button><button class="filter" data-category="Cookies">Cookies</button><button class="filter" data-category="Bread">Bread</button></div>
+      <div class="product-grid" id="productGrid"><div class="loading">Preparing something delicious…</div></div>
+    </section>
+    <section class="story-section" id="story"><div class="story-art"><div class="story-cookie">✿</div><div class="story-stamp">BRIMOVA<br>BAKERY</div></div><div class="story-copy"><p class="eyebrow">A LITTLE ABOUT US</p><h2>Good things take<br><em>a little baking.</em></h2><p>At BRIMOVA, we believe the best memories often come with something delicious. Every bake is an invitation to pause, celebrate and share a little joy.</p><a href="https://wa.me/2349059213464" target="_blank" rel="noreferrer" class="text-link">Talk to our bakery team ↗</a></div></section>
+    <section class="cta-band" id="contact"><div><p class="eyebrow">HAVE A SPECIAL REQUEST?</p><h2>Let's make it <em>delicious.</em></h2><p>Need a custom cake or have a question about an order? We're one message away.</p></div><a class="button light" href="https://wa.me/2349059213464" target="_blank" rel="noreferrer">Chat on WhatsApp ↗</a></section>
+  </main>
+  <footer><a class="brand footer-brand" href="#"><span class="brand-mark">B</span><span>BRIMOVA<small>BAKERY</small></span></a><span>Freshly baked. Beautifully made.</span><span>© <span id="year"></span> BRIMOVA Bakery</span></footer>
+
+  <div class="overlay" id="overlay"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart">
+    <div class="drawer-head"><div><p class="eyebrow">YOUR SELECTION</p><h3>Your bag</h3></div><button class="icon-button" id="closeCart" aria-label="Close cart">×</button></div>
+    <div class="cart-items" id="cartItems"><div class="empty-cart">Your bag is waiting for something sweet.</div></div>
+    <div class="cart-bottom"><div class="subtotal"><span>Subtotal</span><strong id="subtotal">₦0</strong></div><p class="small-muted">Delivery fees, if applicable, are confirmed separately.</p><button class="button dark full" id="checkoutBtn">Continue to checkout</button></div>
+  </aside>
+
+  <div class="modal" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+    <div class="modal-head"><div><p class="eyebrow">ALMOST THERE</p><h3 id="checkoutTitle">Checkout</h3></div><button class="icon-button" id="closeCheckout" aria-label="Close checkout">×</button></div>
+    <form id="checkoutForm">
+      <div class="form-grid"><label>Full name<input name="name" required placeholder="Your name"></label><label>Email address<input name="email" type="email" required placeholder="you@example.com"></label><label>Phone number<input name="phone" type="tel" required placeholder="080…"></label><label>How would you like your order?<select name="fulfilment" id="fulfilment"><option value="Delivery">Delivery</option><option value="Pickup">Store pickup</option></select></label></div>
+      <label id="addressField">Delivery address<textarea name="address" rows="2" placeholder="House number, street, area and city"></textarea></label>
+      <label>Order notes <span class="optional">(optional)</span><textarea name="notes" rows="2" placeholder="Special instructions, preferred date, message on cake…"></textarea></label>
+      <div class="checkout-total"><span>Order total</span><strong id="checkoutTotal">₦0</strong></div>
+      <button class="button dark full" type="submit" id="payBtn">Pay securely with Paystack ↗</button>
+      <p class="secure-note">Secure payment powered by Paystack. Your order is confirmed after payment verification.</p>
+      <p class="form-error" id="formError" role="alert"></p>
+    </form>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="/app.js"></script>
+</body></html>
